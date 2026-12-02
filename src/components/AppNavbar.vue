@@ -1,9 +1,9 @@
 <template>
   <header class="site-header">
     <nav class="site-nav page-container" aria-label="Main navigation">
-      <RouterLink class="wordmark" to="/" aria-label="Ayok Dwi Nugroho, home" @click="menuOpen = false">
-        AYOK<span>.</span>DWIN
-      </RouterLink>
+      <a class="wordmark" href="#home" aria-label="Ayok Dwi Nugroho, home" @click="menuOpen = false">
+        AYOK<span></span>DWIN
+      </a>
 
       <button
         class="menu-toggle"
@@ -18,11 +18,11 @@
       </button>
 
       <div id="primary-navigation" class="nav-links" :class="{ 'is-open': menuOpen }">
-        <RouterLink to="/" @click="menuOpen = false">Home</RouterLink>
-        <RouterLink to="/about" @click="menuOpen = false">About</RouterLink>
-        <RouterLink to="/project" @click="menuOpen = false">Projects</RouterLink>
-        <RouterLink to="/experience" @click="menuOpen = false">Experience</RouterLink>
-        <RouterLink to="/skill" @click="menuOpen = false">Skills</RouterLink>
+        <a href="#home" :class="{ 'is-active': activeSection === 'home' }" :aria-current="activeSection === 'home' ? 'page' : undefined" @click="menuOpen = false">Home</a>
+        <a href="#about" :class="{ 'is-active': activeSection === 'about' }" :aria-current="activeSection === 'about' ? 'page' : undefined" @click="menuOpen = false">About</a>
+        <a href="#projects" :class="{ 'is-active': activeSection === 'projects' }" :aria-current="activeSection === 'projects' ? 'page' : undefined" @click="menuOpen = false">Projects</a>
+        <a href="#experience" :class="{ 'is-active': activeSection === 'experience' }" :aria-current="activeSection === 'experience' ? 'page' : undefined" @click="menuOpen = false">Experience</a>
+        <a href="#skills" :class="{ 'is-active': activeSection === 'skills' }" :aria-current="activeSection === 'skills' ? 'page' : undefined" @click="menuOpen = false">Skills</a>
         <a v-if="emailHref" :href="emailHref" @click="menuOpen = false">Contact</a>
         <span v-else class="nav-unavailable" aria-disabled="true" title="Contact details not configured yet">Contact</span>
       </div>
@@ -31,13 +31,13 @@
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { homeSocialLinks } from '@/config/home'
 
-const route = useRoute()
 const menuOpen = ref(false)
+const activeSection = ref('home')
 const emailHref = computed(() => (homeSocialLinks.email ? `mailto:${homeSocialLinks.email}` : ''))
+let sectionObserver
 
 function handleKeydown(event) {
   if (event.key === 'Escape' && menuOpen.value) {
@@ -45,19 +45,26 @@ function handleKeydown(event) {
   }
 }
 
-watch(
-  () => route.fullPath,
-  () => {
-    menuOpen.value = false
-  }
-)
-
 onMounted(() => {
   window.addEventListener('keydown', handleKeydown)
+
+  sectionObserver = new IntersectionObserver(
+    (entries) => {
+      const visibleSection = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+
+      if (visibleSection) activeSection.value = visibleSection.target.id
+    },
+    { rootMargin: '-25% 0px -60%', threshold: [0, 0.1, 0.5] }
+  )
+
+  document.querySelectorAll('main > article[id]').forEach((section) => sectionObserver.observe(section))
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', handleKeydown)
+  sectionObserver?.disconnect()
 })
 </script>
 
@@ -107,22 +114,8 @@ onBeforeUnmount(() => {
 }
 
 .nav-links a:hover,
-.nav-links a.router-link-exact-active {
+.nav-links a.is-active {
   color: var(--text-main);
-}
-
-.nav-links a.router-link-exact-active {
-  position: relative;
-}
-
-.nav-links a.router-link-exact-active::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: -6px;
-  left: 0;
-  height: 1px;
-  background: var(--accent);
 }
 
 .nav-unavailable {
@@ -188,12 +181,8 @@ onBeforeUnmount(() => {
     align-items: center;
   }
 
-  .nav-links a.router-link-exact-active::after {
-    display: none;
-  }
-
-  .nav-links a.router-link-exact-active {
-    color: var(--accent);
+  .nav-links a.is-active {
+    color: var(--text-main);
   }
 }
 </style>

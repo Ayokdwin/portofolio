@@ -80,9 +80,9 @@
         <p class="cta-label">Selected work</p>
         <h2 id="next-title">See what I'm building.</h2>
       </div>
-      <RouterLink class="project-link" to="/project">
+      <a class="project-link" href="#projects">
         View projects <span aria-hidden="true">↗</span>
-      </RouterLink>
+      </a>
     </section>
   </article>
 </template>

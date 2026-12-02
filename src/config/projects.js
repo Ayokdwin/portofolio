@@ -37,5 +37,40 @@ export const projects = [
     technologies: ['Laravel', 'MySQL'],
     liveUrl: '',
     sourceUrl: ''
-  }
+  },
+
+{
+  title: 'Gold Price Prediction',
+  type: 'Data Mining & Machine Learning',
+  description:
+    'A data mining project focused on predicting gold prices using historical market data from 2016 to 2025. The project applies Linear Regression to predict closing prices and evaluates model performance using actual 2026 data.',
+  technologies: [
+    'Python',
+    'Google Colab',
+    'Pandas',
+    'NumPy',
+    'Scikit-learn',
+    'Matplotlib'
+  ],
+  liveUrl: '',
+  sourceUrl: '',
+},
+
+{
+  title: 'Static Code Analysis & Security Testing',
+  type: 'Software Quality Assurance (SQA)',
+  description:
+    'A software quality assurance project focused on identifying potential security and code quality issues through static code analysis. The project analyzed WeakMessageDigest.java from the OWASP Find Security Bugs repository using SpotBugs and the Find Security Bugs plugin.',
+  technologies: [
+    'Java',
+    'Maven',
+    'SpotBugs',
+    'Find Security Bugs',
+    'Static Code Analysis'
+  ],
+  liveUrl: '',
+  sourceUrl: '',
+},
+
+
 ]

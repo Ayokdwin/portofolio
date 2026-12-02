@@ -5,7 +5,7 @@
         <div class="hero-copy">
           <p class="eyebrow hero-intro">
             <span class="status-dot" aria-hidden="true"></span>
-            Information Systems student · Open to opportunities
+            Information Systems student | Open to opportunities
           </p>
 
           <h1 id="hero-title" class="hero-title">
@@ -24,9 +24,9 @@
           </p>
 
           <div class="hero-actions">
-            <RouterLink class="button button-primary" to="/project">
+            <a class="button button-primary" href="#projects">
               View Projects <span aria-hidden="true">↗</span>
-            </RouterLink>
+            </a>
             <a
               v-if="emailHref"
               class="button button-secondary"

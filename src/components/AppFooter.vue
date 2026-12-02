@@ -1,7 +1,7 @@
 <template>
   <footer class="site-footer">
     <div class="footer-inner page-container">
-      <p class="footer-meta">PORTFOLIO · {{ currentYear }} · AYOK DWI NUGROHO</p>
+      <p class="footer-meta">PORTFOLIO|{{ currentYear }}|AYOK DWI NUGROHO</p>
 
       <p class="footer-tagline">DESIGNING WITH INTENTION, BUILDING WITH CODE</p>
 

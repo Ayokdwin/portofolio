@@ -3,7 +3,11 @@
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <AppNavbar />
     <main id="main-content" class="site-main" tabindex="-1">
-      <router-view />
+      <HomeView />
+      <AboutView />
+      <ProjectView />
+      <ExperienceView />
+      <SkillView />
     </main>
     <AppFooter />
   </div>
@@ -12,6 +16,11 @@
 <script setup>
 import AppNavbar from '@/components/AppNavbar.vue'
 import AppFooter from '@/components/AppFooter.vue'
+import HomeView from '@/views/HomeView.vue'
+import AboutView from '@/views/AboutView.vue'
+import ProjectView from '@/views/ProjectView.vue'
+import ExperienceView from '@/views/ExperienceView.vue'
+import SkillView from '@/views/SkillView.vue'
 </script>
 
 <style scoped>
